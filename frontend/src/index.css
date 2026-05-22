@@ -210,3 +210,8 @@ h1, h2, h3, h4, h5, h6 {
 .anim-ring  { animation: ring 2s ease-out infinite; }
 .anim-glow-win  { animation: glow-win 2.5s ease-in-out infinite; }
 .anim-glow-lose { animation: glow-lose 2.5s ease-in-out infinite; }
+
+/* ── Responsive ──────────────────────────────────────── */
+@media (max-width: 767px) {
+  .hide-mobile { display: none !important; }
+}
