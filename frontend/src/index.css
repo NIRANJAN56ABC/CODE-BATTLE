@@ -1,0 +1,212 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root { height: 100%; width: 100%; }
+
+body {
+  background: #09090b;
+  color: #f4f4f5; /* crisp zinc-100 */
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* ── Inputs ─────────────────────────────────────────── */
+.cb-input {
+  width: 100%;
+  background: #0d0d10;
+  border: 1px solid #2d2d32;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: #f4f4f5;
+  font-family: var(--font-sans);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.cb-input::placeholder { color: #52525b; /* de-faded placeholder */ }
+.cb-input:hover  { border-color: #52525b; }
+.cb-input:focus  { border-color: #71717a; box-shadow: 0 0 0 3px rgba(113,113,122,0.12); }
+.cb-input-mono   { font-family: var(--font-mono); letter-spacing: 0.08em; }
+
+/* ── Primary button ──────────────────────────────────── */
+.cb-btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; padding: 11px 20px;
+  background: #fafafa; color: #09090b;
+  font-size: 14px; font-weight: 700; font-family: var(--font-display);
+  border: none; border-radius: 10px; cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.cb-btn-primary:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(255, 255, 255, 0.15);
+}
+.cb-btn-primary:active { transform: translateY(0); }
+
+/* ── Ghost button ────────────────────────────────────── */
+.cb-btn-ghost {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 7px 14px;
+  background: transparent; color: #cbd5e1;
+  font-size: 13px; font-weight: 600; font-family: var(--font-display);
+  border: 1px solid #3f3f46; border-radius: 8px; cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.cb-btn-ghost:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateY(-1px);
+}
+
+/* ── Modal buttons ───────────────────────────────────── */
+.cb-btn-modal-primary {
+  padding: 8px 18px; background: #fafafa; color: #09090b;
+  font-size: 13px; font-weight: 700; font-family: var(--font-display);
+  border: none; border-radius: 8px; cursor: pointer; transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.cb-btn-modal-primary:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+.cb-btn-modal-ghost {
+  padding: 8px 18px; background: transparent; color: #cbd5e1;
+  font-size: 13px; font-weight: 600; font-family: var(--font-display);
+  border: 1px solid #3f3f46; border-radius: 8px; cursor: pointer; transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.cb-btn-modal-ghost:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ── Card ────────────────────────────────────────────── */
+.cb-card {
+  background: rgba(17, 17, 19, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.02), 0 24px 50px rgba(0,0,0,0.6);
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cb-card:hover {
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.03), 0 30px 60px rgba(0,0,0,0.7);
+  transform: translateY(-2px);
+}
+
+/* ── Difficulty buttons ──────────────────────────────── */
+.cb-diff {
+  padding: 8px 0; font-size: 13px; font-weight: 600; font-family: var(--font-display);
+  border: 1px solid #3f3f46; border-radius: 8px;
+  background: transparent; color: #a1a1aa;
+  cursor: pointer; transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); flex: 1;
+}
+.cb-diff:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #fafafa;
+  background: rgba(255,255,255,0.03);
+  transform: translateY(-1px);
+}
+.cb-diff-active { background: #fafafa; color: #09090b; border-color: #fafafa; font-weight: 700; }
+.cb-diff-active:hover {
+  border-color: #fafafa;
+  color: #09090b;
+  background: #fafafa;
+  transform: translateY(0);
+}
+
+/* Colored difficulty active states */
+.cb-diff-easy.cb-diff-active   { background: rgba(74,222,128,0.12); color: #4ade80; border-color: rgba(74,222,128,0.4); }
+.cb-diff-medium.cb-diff-active { background: rgba(251,191,36,0.12); color: #fbbf24; border-color: rgba(251,191,36,0.4); }
+.cb-diff-hard.cb-diff-active   { background: rgba(248,113,113,0.12); color: #f87171; border-color: rgba(248,113,113,0.4); }
+
+/* ── Status badges ───────────────────────────────────── */
+.cb-badge-wrong {
+  font-family: var(--font-mono); font-size: 12px;
+  padding: 5px 12px; border-radius: 8px;
+  color: #f87171; background: rgba(248,113,113,0.08); border: 1px solid rgba(248,113,113,0.2);
+}
+.cb-badge-error {
+  font-family: var(--font-mono); font-size: 12px;
+  padding: 5px 12px; border-radius: 8px;
+  color: #fbbf24; background: rgba(251,191,36,0.08); border: 1px solid rgba(251,191,36,0.2);
+}
+.cb-badge-warn {
+  font-family: var(--font-mono); font-size: 11px;
+  padding: 4px 10px; border-radius: 6px;
+  color: #fbbf24; background: rgba(251,191,36,0.08); border: 1px solid rgba(251,191,36,0.2);
+}
+
+/* ── Submit button ───────────────────────────────────── */
+.cb-submit {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 22px; background: #fafafa; color: #09090b;
+  font-size: 13px; font-weight: 700; font-family: var(--font-display);
+  border: none; border-radius: 10px; cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+.cb-submit:hover:not(:disabled) { background: #e4e4e7; transform: translateY(-1px); }
+.cb-submit:active:not(:disabled) { transform: translateY(0); }
+.cb-submit:disabled { background: #1f1f23; color: #52525b; cursor: not-allowed; }
+
+/* ── Win-rate bar ────────────────────────────────────── */
+.cb-winbar {
+  height: 3px; border-radius: 2px; background: #1f1f23; overflow: hidden; flex: 1; min-width: 40px;
+}
+.cb-winbar-fill {
+  height: 100%; border-radius: 2px; background: #4ade80;
+  transition: width 0.6s cubic-bezier(0.22,1,0.36,1);
+}
+
+/* ── Scrollbar ───────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #27272a; border-radius: 4px; }
+
+/* ── Animations ──────────────────────────────────────── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes spin     { to { transform: rotate(360deg); } }
+@keyframes pulse    { 0%,100% { opacity:1; } 50% { opacity:0.25; } }
+@keyframes ring     { 0% { transform:scale(0.7); opacity:0.8; } 100% { transform:scale(2.6); opacity:0; } }
+@keyframes glow-win {
+  0%,100% { box-shadow: 0 0 20px rgba(74,222,128,0.15); }
+  50%     { box-shadow: 0 0 40px rgba(74,222,128,0.3); }
+}
+@keyframes glow-lose {
+  0%,100% { box-shadow: 0 0 20px rgba(248,113,113,0.15); }
+  50%     { box-shadow: 0 0 40px rgba(248,113,113,0.3); }
+}
+@keyframes ticker {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.anim-up    { animation: fade-up 0.4s cubic-bezier(0.22,1,0.36,1) both; }
+.anim-in    { animation: fade-in 0.2s ease both; }
+.anim-spin  { animation: spin 0.8s linear infinite; }
+.anim-pulse { animation: pulse 2s ease-in-out infinite; }
+.anim-ring  { animation: ring 2s ease-out infinite; }
+.anim-glow-win  { animation: glow-win 2.5s ease-in-out infinite; }
+.anim-glow-lose { animation: glow-lose 2.5s ease-in-out infinite; }
